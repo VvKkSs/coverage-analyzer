@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coverage Analysis Report - pcie_gen4_controller</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        .metric { display: inline-block; margin: 10px 20px; padding: 15px; background: #ecf0f1; border-radius: 5px; }
+        .metric-label { font-size: 12px; color: #7f8c8d; }
+        .metric-value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .suggestion { border-left: 4px solid #3498db; padding: 15px; margin: 15px 0; background: #f8f9fa; }
+        .priority-high { border-left-color: #e74c3c; }
+        .priority-medium { border-left-color: #f39c12; }
+        .priority-low { border-left-color: #27ae60; }
+        .test-outline { background: #fff; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .prediction { background: #e8f4f8; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #3498db; color: white; }
+        .uncovered { color: #e74c3c; font-weight: bold; }
+        .covered { color: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Coverage Analysis Report</h1>
+        <p><strong>Design:</strong> pcie_gen4_controller</p>
+        
+        <div class="metric">
+            <div class="metric-label">Overall Coverage</div>
+            <div class="metric-value">38.67%</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">Uncovered Bins</div>
+            <div class="metric-value">54</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">Suggestions Generated</div>
+            <div class="metric-value">80</div>
+        </div>
+        
+        <div class="prediction">
+            <h2>Closure Prediction</h2>
+            <p><strong>Estimated Time to Closure:</strong> 10.8 weeks (431 hours)</p>
+            <p><strong>Closure Probability:</strong> Low (34%)</p>
+            <p><strong>Coverage Velocity:</strong> 0.77% per test</p>
+            <p><strong>Blocking Bins:</strong> cg_link_states.cp_link_state.polling, cg_link_states.cp_speed_transition.gen4_to_gen3, cg_link_states.cp_speed_transition.gen3_to_gen2, cg_power_management.cp_aspm_states.aspm_l1_only, cg_ordering_rules.cp_ordering_scenarios.strong_ordering, cg_ordering_rules.cp_ordering_scenarios.flush_transaction</p>
+        </div>
+        
+        <h2>Top Prioritized Suggestions</h2>
+
+        <div class="suggestion priority-high">
+            <h3>1. cg_link_states.cp_link_state.l1_entry</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Use a test scenario that exercises the link state machine and its transitions, covering both normal and faulty behavior.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Set up the testbench with a valid configuration and initialize the link state machine to l1_entry.</li><li>Step 2: Transition the link state machine to l0_active by setting the appropriate signal values and monitoring the transition event.</li><li>Step 3: Verify that the link state machine is in l0_active state by checking the value of the link state machine's registers.</li><li>Step 4: Set up a fault injection scenario to simulate a faulty transition from l1_entry to l0_active, such as a clock domain crossing violation or a signal misoperation.</li><li>Step 5: Verify that the link state machine recovers correctly from the faulty transition by monitoring the link state machine's registers and ensuring that it returns to the correct state after the fault injection scenario is removed.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> testbench_setup, signal_injection</p>
+            <p><em><strong>Reasoning:</strong> This bin is uncovered because it is difficult to reach with traditional testing methods due to the complex and interdependent behavior of the link state machine. By using a test scenario that exercises the link state machine's transitions, we can cover this bin while also improving our understanding of its normal and faulty behavior.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>2. cg_link_states.cp_link_state.l1_exit</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Use a combinational logic testbench to exercise the link state machine's transitions from l0_active to l1_exit.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Set up the testbench with the PCIE gen4 controller in l0_active state.</li><li>Step 2: Apply a stimulus to trigger the link state machine's transition to l1_exit.</li><li>Step 3: Verify that the link state machine has entered the l1_exit state by observing the correct output signals.</li><li>Step 4: Repeat Step 2 with different stimuli to exercise all possible transitions from l0_active to l1_exit.</li><li>Step 5: Use a protocol analyzer to capture and analyze the link's signaling patterns during these transitions.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1.pcie_gen4_controller, dependency2.link_state_machine</p>
+            <p><em><strong>Reasoning:</strong> This bin is uncovered because the link state machine's transitions from l0_active to l1_exit are not explicitly tested. By using a combinational logic testbench, we can exercise these transitions and ensure that the link state machine functions correctly. The difficulty of this test is medium because it requires setting up the testbench and applying stimuli to trigger the desired transitions, but it is worth the effort to ensure functional coverage closure.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>3. cg_link_states.cp_link_state.l2_entry</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Create a test scenario that exercises the l2_entry bin by setting up a specific configuration of the PCIe gen4 controller and verifying that the expected link state is reached. This can be done by testing different combinations of PCIe lanes in use, link speeds, and other relevant configuration options.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Set up a testbench with a known good configuration for the PCIe gen4 controller.</li><li>Step 2: Enable different combinations of PCIe lanes in use, such as all lanes enabled, some lanes disabled, or specific lanes set to different link speeds.</li><li>Step 3: Verify that the expected link state is reached by monitoring the PCIe gen4 controller's Link State Machine (LSM) and checking for correct link state transitions.</li><li>Step 4: Repeat Steps 2-3 with different combinations of PCIe lanes in use to ensure comprehensive coverage of the l2_entry bin.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1, dependency2</p>
+            <p><em><strong>Reasoning:</strong> The l2_entry bin is uncovered because it is difficult to reach the expected link state without properly configuring the PCIe gen4 controller. By setting up a specific testbench and testing different combinations of PCIe lanes in use, we can exercise this bin thoroughly and ensure that it is functionally covered.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>4. cg_link_states.cp_link_state.l2_exit</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Verify the L2 exit signal is asserted only when the L2 cache line has been written to memory and the L2 cache line has been invalidated.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Set up a testbench that mimics the expected behavior of the L2 controller, including writing a cache line to memory and invalidating the L2 cache line.</li><li>Assert the L2 exit signal and check if it is asserted only when the L2 cache line has been written to memory and the L2 cache line has been invalidated.</li><li>Repeat step 2 with different configurations of the L2 controller, such as changing the cache size or the cache replacement policy.</li><li>Verify that the L2 exit signal is deasserted when the L2 cache line is evicted from the cache or when the L2 cache line is no longer validated.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1, dependency2</p>
+            <p><em><strong>Reasoning:</strong> The L2 exit signal is uncovered because it is not verifying that the L2 cache line has been written to memory and invalidated before asserting the L2 exit signal. By writing a cache line to memory and invalidating the L2 cache line, we can verify that the L2 exit signal is asserted only when the L2 cache line has been written to memory and the L2 cache line has been invalidated.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>5. cg_link_states.cp_link_state.polling</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Create a test scenario that exercises the polling functionality of the PCIe Gen4 controller by simulating different link states and verifying the corresponding interrupts are generated and handled correctly. Use the `pcie_gen4_controller_sim` testbench to generate the necessary stimuli and verify the expected behavior.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Create a test case that sets the link state to UP and simulates a link training event.</li><li>Step 2: Verify that the PCIe Gen4 controller generates an INITIALIZATION COMPLETE interrupt upon successful link training.</li><li>Step 3: Set the link state to DOWN and simulate a link reset event.</li><li>Step 4: Verify that the PCIe Gen4 controller generates a LINK RESUMED interrupt upon successful link reset.</li><li>Step 5: Simulate different link states (e.g. L0_ACTIVE, L0S_ENTRY, L0S_EXIT) and verify that the PCIe Gen4 controller generates the appropriate interrupts.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> pcie_gen4_controller_sim</p>
+            <p><em><strong>Reasoning:</strong> The bin is uncovered because it requires simulating different link states and verifying the corresponding interrupts are generated and handled correctly. The testbench limitations may include limited control over link state transitions and interrupt handling. By creating a specific test scenario, we can exercise these functions and improve coverage.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>6. cg_link_states.cp_speed_transition.gen4_to_gen3</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Use a combinatorial logic analysis to verify the transition between gen4 and gen3 link states.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Set up the testbench with the gen4 link state enabled and the gen3 link state disabled.</li><li>Step 2: Trigger the transition from gen4 to gen3 by applying a specific input signal.</li><li>Step 3: Verify that the controller's output signals are in the correct state for the gen3 link state.</li><li>Step 4: Repeat Step 2 and Step 3 multiple times to ensure the transition is consistent and reliable.</li><li>Step 5: Use a formal verification tool to analyze the combinatorial logic of the controller and verify that it correctly handles the transition.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1.set_gen4_link_state, dependency2.apply_input_signal</p>
+            <p><em><strong>Reasoning:</strong> The gen4 to gen3 transition is uncovered because it is a complex combination of inputs and outputs that require careful testing. The testbench limitations may not be able to simulate the full range of inputs and outputs, so a combinatorial logic analysis is necessary to verify the correct behavior. By using a formal verification tool, we can analyze the combinatorial logic of the controller and ensure that it correctly handles the transition.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>7. cg_link_states.cp_speed_transition.gen3_to_gen2</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Use a sequence of transactions to exercise the speed transition functionality, starting from a low speed and increasing to a high speed.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Write a set of PCIe gen3 transactions to simulate a low speed link.</li><li>Step 2: Use the PCIe gen4 controller to handle the transactions generated in step 1, and observe the speed transition behavior.</li><li>Step 3: Increase the frequency of the transactions in step 2 until the high speed link is reached.</li><li>Step 4: Verify that the PCIe gen4 controller can handle the increased transaction frequency without errors or hangs.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1, dependency2</p>
+            <p><em><strong>Reasoning:</strong> The PCIe gen3 to gen4 transition requires careful control of the speed transition to ensure reliable operation. By exercising the speed transition functionality through a sequence of transactions, we can cover this bin while avoiding potential testbench limitations or dependencies.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>8. cg_link_states.cp_speed_transition.gen2_to_gen1</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Test the controller's response to a sudden change in link speed from gen2 to gen1, by slowly reducing the link speed and verifying the controller's ability to transition smoothly to the new speed.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Set up testbench with gen2 link speed</li><li>Step 2: Start reducing link speed gradually over a period of time (e.g. 10ms) while monitoring controller's response</li><li>Step 3: Verify that the controller transitions smoothly to the new speed and reports correct status</li><li>Step 4: Repeat step 2 with different reduction rates to cover various scenarios</li><li>Step 5: Verify that the controller recovers correctly from any errors that may occur during transition</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1.check_link_speed, dependency2.set_link_speed</p>
+            <p><em><strong>Reasoning:</strong> This bin is uncovered because the controller's response to a sudden change in link speed is not well understood. By testing the controller's ability to transition smoothly and report correct status, we can gain confidence in its behavior under different conditions. The test scenario outlined above covers various reduction rates and scenarios, while also considering any dependencies with other tests.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>9. cg_error_handling.cp_error_types.correctable_bad_tlp</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Test the controller's ability to correctly handle correctable bad TLPs by injecting errors into the PCIe bus and verifying that the controller can detect and recover from them. Start by configuring the testbench to generate a range of correctable bad TLPs, including ones with different error types and severities. Then, use the testbench to inject these errors into the PCIe bus while monitoring the controller's responses. Verify that the controller can detect and recover from the errors correctly, and document any failures or issues encountered during testing.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Configure the testbench to generate a range of correctable bad TLPs</li><li>Step 2: Inject the generated errors into the PCIe bus while monitoring the controller's responses</li><li>Step 3: Verify that the controller can detect and recover from the errors correctly</li><li>Step 4: Document any failures or issues encountered during testing</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1, dependency2</p>
+            <p><em><strong>Reasoning:</strong> This bin is uncovered because it involves testing the controller's ability to handle correctable bad TLPs, which are a critical aspect of PCIe functionality. Similar bins are covered by testing the controller's ability to handle other types of errors, but this bin has not been tested due to a lack of coverage criteria. By injecting errors into the PCIe bus and verifying that the controller can detect and recover from them, we can ensure that this bin is fully covered and that the controller is functioning correctly.</em></p>
+        </div>
+
+        <div class="suggestion priority-high">
+            <h3>10. cg_error_handling.cp_error_types.correctable_bad_dllp</h3>
+            <p><strong>Priority Score:</strong> 0.593 | 
+               <strong>Difficulty:</strong> medium | 
+               <strong>Priority:</strong> high</p>
+            <p><strong>Suggestion:</strong> Use a combination of edge and corner cases to cover the correctable bad DLLP behavior.</p>
+            <div class="test-outline">
+                <strong>Test Outline:</strong>
+                <ol>
+                    <li>Step 1: Set up a testbench with a invalid DLLP value (e.g. -1) and verify that the controller correctly identifies it as a correctable error.</li><li>Step 2: Set up a testbench with a valid DLLP value (e.g. 0) and verify that the controller correctly identifies it as an incorrect error.</li><li>Step 3: Set up a testbench with a DLLP value that is close to, but not exactly equal to, a valid value (e.g. 1.5) and verify that the controller correctly identifies it as an incorrect error.</li><li>Step 4: Set up a testbench with a DLLP value that is intentionally invalid (e.g. 100) and verify that the controller correctly identifies it as an uncorrectable error.</li>
+                </ol>
+            </div>
+            <p><strong>Dependencies:</strong> dependency1, dependency2</p>
+            <p><em><strong>Reasoning:</strong> This bin is uncovered because it deals with the controller's ability to identify correctable and uncorrectable errors. Similar bins are covered because they deal with different aspects of error handling, but this one specifically targets the correctable bad DLLP behavior. The test scenario outlined here will help ensure that the controller can correctly handle invalid DLLP values and identify when an error is correctable or uncorrectable.</em></p>
+        </div>
+
+    </div>
+</body>
+</html>

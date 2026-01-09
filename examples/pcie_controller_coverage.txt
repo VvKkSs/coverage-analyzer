@@ -1,0 +1,280 @@
+=======================================================
+Functional Coverage Report
+Design: pcie_gen4_controller
+Date: 2025-01-09
+Verification Engineer: Senior Verification Team
+=======================================================
+
+Covergroup: cg_transaction_types
+Coverage: 62.50% (10/16 bins)
+Coverpoint: cp_tlp_type
+bin mem_read_32 hits: 2456 covered
+bin mem_read_64 hits: 1823 covered
+bin mem_write_32 hits: 3421 covered
+bin mem_write_64 hits: 2890 covered
+bin io_read hits: 145 covered
+bin io_write hits: 132 covered
+bin config_read_type0 hits: 89 covered
+bin config_write_type0 hits: 76 covered
+bin config_read_type1 hits: 0 UNCOVERED
+bin config_write_type1 hits: 0 UNCOVERED
+bin message_req hits: 234 covered
+bin message_req_data hits: 0 UNCOVERED
+bin completion hits: 5234 covered
+bin completion_data hits: 4821 covered
+bin locked_read hits: 0 UNCOVERED
+bin atomic_op hits: 0 UNCOVERED
+
+Coverpoint: cp_payload_size
+bin size_64b hits: 3456 covered
+bin size_128b hits: 2890 covered
+bin size_256b hits: 1234 covered
+bin size_512b hits: 567 covered
+bin size_1kb hits: 234 covered
+bin size_2kb hits: 89 covered
+bin size_4kb hits: 0 UNCOVERED
+bin size_max hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Covergroup: cg_link_states
+Coverage: 45.45% (5/11 bins)
+Coverpoint: cp_link_state
+bin l0_active hits: 45678 covered
+bin l0s_entry hits: 234 covered
+bin l0s_exit hits: 228 covered
+bin l1_entry hits: 0 UNCOVERED
+bin l1_exit hits: 0 UNCOVERED
+bin l2_entry hits: 0 UNCOVERED
+bin l2_exit hits: 0 UNCOVERED
+bin disabled hits: 12 covered
+bin detect hits: 8 covered
+bin polling hits: 0 UNCOVERED
+bin recovery hits: 0 UNCOVERED
+
+Coverpoint: cp_speed_transition
+bin gen1_to_gen2 hits: 45 covered
+bin gen2_to_gen3 hits: 23 covered
+bin gen3_to_gen4 hits: 12 covered
+bin gen4_to_gen3 hits: 0 UNCOVERED
+bin gen3_to_gen2 hits: 0 UNCOVERED
+bin gen2_to_gen1 hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Covergroup: cg_error_handling
+Coverage: 30.00% (6/20 bins)
+Coverpoint: cp_error_types
+bin correctable_internal hits: 156 covered
+bin correctable_bad_tlp hits: 0 UNCOVERED
+bin correctable_bad_dllp hits: 0 UNCOVERED
+bin correctable_replay_num hits: 234 covered
+bin correctable_replay_timer hits: 189 covered
+bin uncorrectable_data_link hits: 0 UNCOVERED
+bin uncorrectable_poisoned_tlp hits: 0 UNCOVERED
+bin uncorrectable_flow_control hits: 0 UNCOVERED
+bin uncorrectable_completion_timeout hits: 0 UNCOVERED
+bin uncorrectable_completer_abort hits: 0 UNCOVERED
+bin uncorrectable_unexpected_completion hits: 0 UNCOVERED
+bin uncorrectable_malformed_tlp hits: 0 UNCOVERED
+bin fatal_error hits: 0 UNCOVERED
+
+Coverpoint: cp_error_recovery
+bin successful_replay hits: 423 covered
+bin link_retrain hits: 45 covered
+bin hot_reset hits: 0 UNCOVERED
+bin function_level_reset hits: 0 UNCOVERED
+bin downstream_port_containment hits: 0 UNCOVERED
+bin fatal_error_recovery hits: 0 UNCOVERED
+bin aer_logging hits: 156 covered
+
+-------------------------------------------------------
+Covergroup: cg_flow_control
+Coverage: 58.33% (7/12 bins)
+Coverpoint: cp_credit_type
+bin posted_header hits: 8934 covered
+bin posted_data hits: 8756 covered
+bin non_posted_header hits: 4523 covered
+bin non_posted_data hits: 4234 covered
+bin completion_header hits: 9876 covered
+bin completion_data hits: 9234 covered
+bin infinite_credit hits: 0 UNCOVERED
+
+Coverpoint: cp_credit_scenarios
+bin credit_exhaustion hits: 234 covered
+bin credit_recovery hits: 0 UNCOVERED
+bin credit_update_timeout hits: 0 UNCOVERED
+bin back_to_back_exhaustion hits: 0 UNCOVERED
+bin simultaneous_exhaustion hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Covergroup: cg_power_management
+Coverage: 25.00% (3/12 bins)
+Coverpoint: cp_power_states
+bin d0_active hits: 56789 covered
+bin d0_uninitialized hits: 23 covered
+bin d1_light_sleep hits: 0 UNCOVERED
+bin d2_deeper_sleep hits: 0 UNCOVERED
+bin d3_hot hits: 12 covered
+bin d3_cold hits: 0 UNCOVERED
+
+Coverpoint: cp_aspm_states
+bin aspm_disabled hits: 0 UNCOVERED
+bin aspm_l0s_only hits: 0 UNCOVERED
+bin aspm_l1_only hits: 0 UNCOVERED
+bin aspm_l0s_l1 hits: 0 UNCOVERED
+bin clkreq_active hits: 0 UNCOVERED
+bin clkreq_deassert hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Covergroup: cg_interrupt_mechanisms
+Coverage: 50.00% (4/8 bins)
+Coverpoint: cp_interrupt_type
+bin legacy_inta hits: 456 covered
+bin legacy_intb hits: 234 covered
+bin legacy_intc hits: 0 UNCOVERED
+bin legacy_intd hits: 0 UNCOVERED
+bin msi_single hits: 2345 covered
+bin msi_multiple hits: 0 UNCOVERED
+bin msix_single hits: 1234 covered
+bin msix_multiple hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Covergroup: cg_ordering_rules
+Coverage: 40.00% (4/10 bins)
+Coverpoint: cp_ordering_scenarios
+bin posted_posted_pass hits: 1234 covered
+bin posted_nonposted_block hits: 234 covered
+bin nonposted_completion_wait hits: 456 covered
+bin completion_posted_pass hits: 234 covered
+bin relaxed_ordering_enabled hits: 0 UNCOVERED
+bin id_based_ordering hits: 0 UNCOVERED
+bin strong_ordering hits: 0 UNCOVERED
+bin producer_consumer hits: 0 UNCOVERED
+bin barrier_transaction hits: 0 UNCOVERED
+bin flush_transaction hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Cross Coverage: cross_tlp_size_state
+Coverage: 33.33% (16/48 bins)
+<mem_read_32, size_64b, l0_active> hits: 234 covered
+<mem_read_32, size_128b, l0_active> hits: 189 covered
+<mem_read_32, size_256b, l0_active> hits: 145 covered
+<mem_read_32, size_512b, l0_active> hits: 89 covered
+<mem_read_32, size_1kb, l0_active> hits: 0 UNCOVERED
+<mem_read_32, size_2kb, l0_active> hits: 0 UNCOVERED
+<mem_read_64, size_64b, l0_active> hits: 456 covered
+<mem_read_64, size_128b, l0_active> hits: 234 covered
+<mem_read_64, size_256b, l0_active> hits: 123 covered
+<mem_read_64, size_512b, l0_active> hits: 67 covered
+<mem_read_64, size_1kb, l0_active> hits: 0 UNCOVERED
+<mem_read_64, size_2kb, l0_active> hits: 0 UNCOVERED
+<mem_write_32, size_64b, l0_active> hits: 567 covered
+<mem_write_32, size_128b, l0_active> hits: 345 covered
+<mem_write_32, size_256b, l0_active> hits: 234 covered
+<mem_write_32, size_512b, l0_active> hits: 123 covered
+<mem_write_32, size_1kb, l0_active> hits: 0 UNCOVERED
+<mem_write_32, size_2kb, l0_active> hits: 0 UNCOVERED
+<mem_write_64, size_64b, l0_active> hits: 678 covered
+<mem_write_64, size_128b, l0_active> hits: 456 covered
+<mem_write_64, size_256b, l0_active> hits: 234 covered
+<mem_write_64, size_512b, l0_active> hits: 123 covered
+<mem_write_64, size_1kb, l0_active> hits: 0 UNCOVERED
+<mem_write_64, size_2kb, l0_active> hits: 0 UNCOVERED
+<config_read_type0, size_64b, l0_active> hits: 89 covered
+<config_read_type0, size_128b, l0_active> hits: 0 UNCOVERED
+<config_write_type0, size_64b, l0_active> hits: 76 covered
+<config_write_type0, size_128b, l0_active> hits: 0 UNCOVERED
+<io_read, size_64b, l0_active> hits: 145 covered
+<io_read, size_128b, l0_active> hits: 0 UNCOVERED
+<io_write, size_64b, l0_active> hits: 132 covered
+<io_write, size_128b, l0_active> hits: 0 UNCOVERED
+<mem_read_32, size_64b, l0s_entry> hits: 23 covered
+<mem_read_32, size_128b, l0s_entry> hits: 0 UNCOVERED
+<mem_write_32, size_64b, l0s_entry> hits: 34 covered
+<mem_write_32, size_128b, l0s_entry> hits: 0 UNCOVERED
+<mem_read_64, size_64b, l0s_entry> hits: 0 UNCOVERED
+<mem_write_64, size_64b, l0s_entry> hits: 0 UNCOVERED
+<mem_read_32, size_64b, l1_entry> hits: 0 UNCOVERED
+<mem_read_32, size_128b, l1_entry> hits: 0 UNCOVERED
+<mem_write_32, size_64b, l1_entry> hits: 0 UNCOVERED
+<mem_write_32, size_128b, l1_entry> hits: 0 UNCOVERED
+<mem_read_64, size_64b, l1_entry> hits: 0 UNCOVERED
+<mem_write_64, size_64b, l1_entry> hits: 0 UNCOVERED
+<completion_data, size_64b, l0_active> hits: 1234 covered
+<completion_data, size_128b, l0_active> hits: 890 covered
+<completion_data, size_256b, l0_active> hits: 456 covered
+<completion_data, size_512b, l0_active> hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Cross Coverage: cross_error_state_recovery
+Coverage: 20.00% (6/30 bins)
+<correctable_internal, l0_active, successful_replay> hits: 123 covered
+<correctable_replay_num, l0_active, successful_replay> hits: 234 covered
+<correctable_replay_timer, l0_active, successful_replay> hits: 189 covered
+<correctable_internal, l0_active, link_retrain> hits: 45 covered
+<correctable_replay_num, l0s_entry, successful_replay> hits: 12 covered
+<correctable_replay_timer, l0s_exit, successful_replay> hits: 8 covered
+<correctable_bad_tlp, l0_active, successful_replay> hits: 0 UNCOVERED
+<correctable_bad_dllp, l0_active, successful_replay> hits: 0 UNCOVERED
+<uncorrectable_data_link, recovery, link_retrain> hits: 0 UNCOVERED
+<uncorrectable_poisoned_tlp, l0_active, hot_reset> hits: 0 UNCOVERED
+<uncorrectable_flow_control, l0_active, link_retrain> hits: 0 UNCOVERED
+<uncorrectable_completion_timeout, l0_active, hot_reset> hits: 0 UNCOVERED
+<uncorrectable_completer_abort, l0_active, function_level_reset> hits: 0 UNCOVERED
+<uncorrectable_malformed_tlp, l0_active, link_retrain> hits: 0 UNCOVERED
+<fatal_error, recovery, fatal_error_recovery> hits: 0 UNCOVERED
+<correctable_internal, l1_entry, successful_replay> hits: 0 UNCOVERED
+<correctable_internal, l2_entry, successful_replay> hits: 0 UNCOVERED
+<uncorrectable_data_link, l0_active, downstream_port_containment> hits: 0 UNCOVERED
+<uncorrectable_poisoned_tlp, recovery, hot_reset> hits: 0 UNCOVERED
+<fatal_error, disabled, fatal_error_recovery> hits: 0 UNCOVERED
+<correctable_bad_tlp, detect, successful_replay> hits: 0 UNCOVERED
+<correctable_bad_dllp, polling, successful_replay> hits: 0 UNCOVERED
+<uncorrectable_unexpected_completion, l0_active, hot_reset> hits: 0 UNCOVERED
+<correctable_replay_num, recovery, link_retrain> hits: 0 UNCOVERED
+<correctable_replay_timer, recovery, link_retrain> hits: 0 UNCOVERED
+<uncorrectable_flow_control, recovery, fatal_error_recovery> hits: 0 UNCOVERED
+<uncorrectable_completion_timeout, recovery, hot_reset> hits: 0 UNCOVERED
+<uncorrectable_completer_abort, recovery, function_level_reset> hits: 0 UNCOVERED
+<uncorrectable_malformed_tlp, recovery, hot_reset> hits: 0 UNCOVERED
+<fatal_error, l0_active, fatal_error_recovery> hits: 0 UNCOVERED
+
+-------------------------------------------------------
+Cross Coverage: cross_power_speed_interrupt
+Coverage: 16.67% (4/24 bins)
+<d0_active, gen1_to_gen2, msi_single> hits: 23 covered
+<d0_active, gen2_to_gen3, msi_single> hits: 12 covered
+<d0_active, gen3_to_gen4, msix_single> hits: 8 covered
+<d0_active, gen1_to_gen2, legacy_inta> hits: 45 covered
+<d0_uninitialized, gen1_to_gen2, legacy_inta> hits: 0 UNCOVERED
+<d3_hot, gen4_to_gen3, msi_single> hits: 0 UNCOVERED
+<d3_hot, gen3_to_gen2, legacy_inta> hits: 0 UNCOVERED
+<d0_active, gen4_to_gen3, msix_multiple> hits: 0 UNCOVERED
+<d0_active, gen3_to_gen2, msi_multiple> hits: 0 UNCOVERED
+<d0_active, gen2_to_gen1, legacy_intb> hits: 0 UNCOVERED
+<d1_light_sleep, gen1_to_gen2, msi_single> hits: 0 UNCOVERED
+<d2_deeper_sleep, gen1_to_gen2, legacy_inta> hits: 0 UNCOVERED
+<d3_cold, gen1_to_gen2, legacy_inta> hits: 0 UNCOVERED
+<d0_active, gen1_to_gen2, msix_multiple> hits: 0 UNCOVERED
+<d0_active, gen2_to_gen3, msi_multiple> hits: 0 UNCOVERED
+<d0_active, gen3_to_gen4, msi_multiple> hits: 0 UNCOVERED
+<d3_hot, gen4_to_gen3, legacy_intc> hits: 0 UNCOVERED
+<d3_hot, gen3_to_gen2, legacy_intd> hits: 0 UNCOVERED
+<d0_uninitialized, gen1_to_gen2, msi_single> hits: 0 UNCOVERED
+<d1_light_sleep, gen2_to_gen3, msix_single> hits: 0 UNCOVERED
+<d2_deeper_sleep, gen3_to_gen4, msi_single> hits: 0 UNCOVERED
+<d3_cold, gen1_to_gen2, msi_single> hits: 0 UNCOVERED
+<d0_active, gen1_to_gen2, legacy_intc> hits: 0 UNCOVERED
+<d0_active, gen1_to_gen2, legacy_intd> hits: 0 UNCOVERED
+
+=======================================================
+Overall Coverage: 38.67%
+=======================================================
+
+Coverage Analysis Summary:
+- Total Covergroups: 8
+- Total Cross Coverage Points: 3
+- Total Bins: 232
+- Covered Bins: 90
+- Uncovered Bins: 142
+- Critical Gaps: Power management, Error handling, Advanced features
+=======================================================

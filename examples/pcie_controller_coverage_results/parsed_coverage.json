@@ -1,0 +1,1602 @@
+{
+  "design": "pcie_gen4_controller",
+  "date": "2025-01-09",
+  "overall_coverage": 38.67,
+  "covergroups": [
+    {
+      "name": "cg_transaction_types",
+      "coverage": 62.5,
+      "coverpoints": [
+        {
+          "name": "cp_tlp_type",
+          "bins": [
+            {
+              "name": "mem_read_32",
+              "range": "",
+              "hits": 2456,
+              "covered": true
+            },
+            {
+              "name": "mem_read_64",
+              "range": "",
+              "hits": 1823,
+              "covered": true
+            },
+            {
+              "name": "mem_write_32",
+              "range": "",
+              "hits": 3421,
+              "covered": true
+            },
+            {
+              "name": "mem_write_64",
+              "range": "",
+              "hits": 2890,
+              "covered": true
+            },
+            {
+              "name": "io_read",
+              "range": "",
+              "hits": 145,
+              "covered": true
+            },
+            {
+              "name": "io_write",
+              "range": "",
+              "hits": 132,
+              "covered": true
+            },
+            {
+              "name": "config_read_type0",
+              "range": "",
+              "hits": 89,
+              "covered": true
+            },
+            {
+              "name": "config_write_type0",
+              "range": "",
+              "hits": 76,
+              "covered": true
+            },
+            {
+              "name": "config_read_type1",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "config_write_type1",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "message_req",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "message_req_data",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "completion",
+              "range": "",
+              "hits": 5234,
+              "covered": true
+            },
+            {
+              "name": "completion_data",
+              "range": "",
+              "hits": 4821,
+              "covered": true
+            },
+            {
+              "name": "locked_read",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "atomic_op",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "name": "cp_payload_size",
+          "bins": [
+            {
+              "name": "size_64b",
+              "range": "",
+              "hits": 3456,
+              "covered": true
+            },
+            {
+              "name": "size_128b",
+              "range": "",
+              "hits": 2890,
+              "covered": true
+            },
+            {
+              "name": "size_256b",
+              "range": "",
+              "hits": 1234,
+              "covered": true
+            },
+            {
+              "name": "size_512b",
+              "range": "",
+              "hits": 567,
+              "covered": true
+            },
+            {
+              "name": "size_1kb",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "size_2kb",
+              "range": "",
+              "hits": 89,
+              "covered": true
+            },
+            {
+              "name": "size_4kb",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "size_max",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cg_link_states",
+      "coverage": 45.45,
+      "coverpoints": [
+        {
+          "name": "cp_link_state",
+          "bins": [
+            {
+              "name": "l0_active",
+              "range": "",
+              "hits": 45678,
+              "covered": true
+            },
+            {
+              "name": "l0s_entry",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "l0s_exit",
+              "range": "",
+              "hits": 228,
+              "covered": true
+            },
+            {
+              "name": "l1_entry",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "l1_exit",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "l2_entry",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "l2_exit",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "disabled",
+              "range": "",
+              "hits": 12,
+              "covered": true
+            },
+            {
+              "name": "detect",
+              "range": "",
+              "hits": 8,
+              "covered": true
+            },
+            {
+              "name": "polling",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "recovery",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "name": "cp_speed_transition",
+          "bins": [
+            {
+              "name": "gen1_to_gen2",
+              "range": "",
+              "hits": 45,
+              "covered": true
+            },
+            {
+              "name": "gen2_to_gen3",
+              "range": "",
+              "hits": 23,
+              "covered": true
+            },
+            {
+              "name": "gen3_to_gen4",
+              "range": "",
+              "hits": 12,
+              "covered": true
+            },
+            {
+              "name": "gen4_to_gen3",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "gen3_to_gen2",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "gen2_to_gen1",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cg_error_handling",
+      "coverage": 30.0,
+      "coverpoints": [
+        {
+          "name": "cp_error_types",
+          "bins": [
+            {
+              "name": "correctable_internal",
+              "range": "",
+              "hits": 156,
+              "covered": true
+            },
+            {
+              "name": "correctable_bad_tlp",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "correctable_bad_dllp",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "correctable_replay_num",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "correctable_replay_timer",
+              "range": "",
+              "hits": 189,
+              "covered": true
+            },
+            {
+              "name": "uncorrectable_data_link",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "uncorrectable_poisoned_tlp",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "uncorrectable_flow_control",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "uncorrectable_completion_timeout",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "uncorrectable_completer_abort",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "uncorrectable_unexpected_completion",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "uncorrectable_malformed_tlp",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "fatal_error",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "name": "cp_error_recovery",
+          "bins": [
+            {
+              "name": "successful_replay",
+              "range": "",
+              "hits": 423,
+              "covered": true
+            },
+            {
+              "name": "link_retrain",
+              "range": "",
+              "hits": 45,
+              "covered": true
+            },
+            {
+              "name": "hot_reset",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "function_level_reset",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "downstream_port_containment",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "fatal_error_recovery",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "aer_logging",
+              "range": "",
+              "hits": 156,
+              "covered": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cg_flow_control",
+      "coverage": 58.33,
+      "coverpoints": [
+        {
+          "name": "cp_credit_type",
+          "bins": [
+            {
+              "name": "posted_header",
+              "range": "",
+              "hits": 8934,
+              "covered": true
+            },
+            {
+              "name": "posted_data",
+              "range": "",
+              "hits": 8756,
+              "covered": true
+            },
+            {
+              "name": "non_posted_header",
+              "range": "",
+              "hits": 4523,
+              "covered": true
+            },
+            {
+              "name": "non_posted_data",
+              "range": "",
+              "hits": 4234,
+              "covered": true
+            },
+            {
+              "name": "completion_header",
+              "range": "",
+              "hits": 9876,
+              "covered": true
+            },
+            {
+              "name": "completion_data",
+              "range": "",
+              "hits": 9234,
+              "covered": true
+            },
+            {
+              "name": "infinite_credit",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "name": "cp_credit_scenarios",
+          "bins": [
+            {
+              "name": "credit_exhaustion",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "credit_recovery",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "credit_update_timeout",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "back_to_back_exhaustion",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "simultaneous_exhaustion",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cg_power_management",
+      "coverage": 25.0,
+      "coverpoints": [
+        {
+          "name": "cp_power_states",
+          "bins": [
+            {
+              "name": "d0_active",
+              "range": "",
+              "hits": 56789,
+              "covered": true
+            },
+            {
+              "name": "d0_uninitialized",
+              "range": "",
+              "hits": 23,
+              "covered": true
+            },
+            {
+              "name": "d1_light_sleep",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "d2_deeper_sleep",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "d3_hot",
+              "range": "",
+              "hits": 12,
+              "covered": true
+            },
+            {
+              "name": "d3_cold",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "name": "cp_aspm_states",
+          "bins": [
+            {
+              "name": "aspm_disabled",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "aspm_l0s_only",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "aspm_l1_only",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "aspm_l0s_l1",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "clkreq_active",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "clkreq_deassert",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cg_interrupt_mechanisms",
+      "coverage": 50.0,
+      "coverpoints": [
+        {
+          "name": "cp_interrupt_type",
+          "bins": [
+            {
+              "name": "legacy_inta",
+              "range": "",
+              "hits": 456,
+              "covered": true
+            },
+            {
+              "name": "legacy_intb",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "legacy_intc",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "legacy_intd",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "msi_single",
+              "range": "",
+              "hits": 2345,
+              "covered": true
+            },
+            {
+              "name": "msi_multiple",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "msix_single",
+              "range": "",
+              "hits": 1234,
+              "covered": true
+            },
+            {
+              "name": "msix_multiple",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cg_ordering_rules",
+      "coverage": 40.0,
+      "coverpoints": [
+        {
+          "name": "cp_ordering_scenarios",
+          "bins": [
+            {
+              "name": "posted_posted_pass",
+              "range": "",
+              "hits": 1234,
+              "covered": true
+            },
+            {
+              "name": "posted_nonposted_block",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "nonposted_completion_wait",
+              "range": "",
+              "hits": 456,
+              "covered": true
+            },
+            {
+              "name": "completion_posted_pass",
+              "range": "",
+              "hits": 234,
+              "covered": true
+            },
+            {
+              "name": "relaxed_ordering_enabled",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "id_based_ordering",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "strong_ordering",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "producer_consumer",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "barrier_transaction",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            },
+            {
+              "name": "flush_transaction",
+              "range": "",
+              "hits": 0,
+              "covered": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uncovered_bins": [
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_tlp_type",
+      "bin": "config_read_type1"
+    },
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_tlp_type",
+      "bin": "config_write_type1"
+    },
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_tlp_type",
+      "bin": "message_req_data"
+    },
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_tlp_type",
+      "bin": "locked_read"
+    },
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_tlp_type",
+      "bin": "atomic_op"
+    },
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_payload_size",
+      "bin": "size_4kb"
+    },
+    {
+      "covergroup": "cg_transaction_types",
+      "coverpoint": "cp_payload_size",
+      "bin": "size_max"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_link_state",
+      "bin": "l1_entry"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_link_state",
+      "bin": "l1_exit"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_link_state",
+      "bin": "l2_entry"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_link_state",
+      "bin": "l2_exit"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_link_state",
+      "bin": "polling"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_link_state",
+      "bin": "recovery"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_speed_transition",
+      "bin": "gen4_to_gen3"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_speed_transition",
+      "bin": "gen3_to_gen2"
+    },
+    {
+      "covergroup": "cg_link_states",
+      "coverpoint": "cp_speed_transition",
+      "bin": "gen2_to_gen1"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "correctable_bad_tlp"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "correctable_bad_dllp"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_data_link"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_poisoned_tlp"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_flow_control"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_completion_timeout"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_completer_abort"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_unexpected_completion"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "uncorrectable_malformed_tlp"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_types",
+      "bin": "fatal_error"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_recovery",
+      "bin": "hot_reset"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_recovery",
+      "bin": "function_level_reset"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_recovery",
+      "bin": "downstream_port_containment"
+    },
+    {
+      "covergroup": "cg_error_handling",
+      "coverpoint": "cp_error_recovery",
+      "bin": "fatal_error_recovery"
+    },
+    {
+      "covergroup": "cg_flow_control",
+      "coverpoint": "cp_credit_type",
+      "bin": "infinite_credit"
+    },
+    {
+      "covergroup": "cg_flow_control",
+      "coverpoint": "cp_credit_scenarios",
+      "bin": "credit_recovery"
+    },
+    {
+      "covergroup": "cg_flow_control",
+      "coverpoint": "cp_credit_scenarios",
+      "bin": "credit_update_timeout"
+    },
+    {
+      "covergroup": "cg_flow_control",
+      "coverpoint": "cp_credit_scenarios",
+      "bin": "back_to_back_exhaustion"
+    },
+    {
+      "covergroup": "cg_flow_control",
+      "coverpoint": "cp_credit_scenarios",
+      "bin": "simultaneous_exhaustion"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_power_states",
+      "bin": "d1_light_sleep"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_power_states",
+      "bin": "d2_deeper_sleep"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_power_states",
+      "bin": "d3_cold"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_aspm_states",
+      "bin": "aspm_disabled"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_aspm_states",
+      "bin": "aspm_l0s_only"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_aspm_states",
+      "bin": "aspm_l1_only"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_aspm_states",
+      "bin": "aspm_l0s_l1"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_aspm_states",
+      "bin": "clkreq_active"
+    },
+    {
+      "covergroup": "cg_power_management",
+      "coverpoint": "cp_aspm_states",
+      "bin": "clkreq_deassert"
+    },
+    {
+      "covergroup": "cg_interrupt_mechanisms",
+      "coverpoint": "cp_interrupt_type",
+      "bin": "legacy_intc"
+    },
+    {
+      "covergroup": "cg_interrupt_mechanisms",
+      "coverpoint": "cp_interrupt_type",
+      "bin": "legacy_intd"
+    },
+    {
+      "covergroup": "cg_interrupt_mechanisms",
+      "coverpoint": "cp_interrupt_type",
+      "bin": "msi_multiple"
+    },
+    {
+      "covergroup": "cg_interrupt_mechanisms",
+      "coverpoint": "cp_interrupt_type",
+      "bin": "msix_multiple"
+    },
+    {
+      "covergroup": "cg_ordering_rules",
+      "coverpoint": "cp_ordering_scenarios",
+      "bin": "relaxed_ordering_enabled"
+    },
+    {
+      "covergroup": "cg_ordering_rules",
+      "coverpoint": "cp_ordering_scenarios",
+      "bin": "id_based_ordering"
+    },
+    {
+      "covergroup": "cg_ordering_rules",
+      "coverpoint": "cp_ordering_scenarios",
+      "bin": "strong_ordering"
+    },
+    {
+      "covergroup": "cg_ordering_rules",
+      "coverpoint": "cp_ordering_scenarios",
+      "bin": "producer_consumer"
+    },
+    {
+      "covergroup": "cg_ordering_rules",
+      "coverpoint": "cp_ordering_scenarios",
+      "bin": "barrier_transaction"
+    },
+    {
+      "covergroup": "cg_ordering_rules",
+      "coverpoint": "cp_ordering_scenarios",
+      "bin": "flush_transaction"
+    }
+  ],
+  "cross_coverage": [
+    {
+      "name": "cross_tlp_size_state",
+      "coverage": 33.33,
+      "bins": [
+        {
+          "combination": "mem_read_32, size_64b, l0_active",
+          "hits": 234,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_32, size_128b, l0_active",
+          "hits": 189,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_32, size_256b, l0_active",
+          "hits": 145,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_32, size_512b, l0_active",
+          "hits": 89,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_32, size_1kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_32, size_2kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_64, size_64b, l0_active",
+          "hits": 456,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_64, size_128b, l0_active",
+          "hits": 234,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_64, size_256b, l0_active",
+          "hits": 123,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_64, size_512b, l0_active",
+          "hits": 67,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_64, size_1kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_64, size_2kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_32, size_64b, l0_active",
+          "hits": 567,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_32, size_128b, l0_active",
+          "hits": 345,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_32, size_256b, l0_active",
+          "hits": 234,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_32, size_512b, l0_active",
+          "hits": 123,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_32, size_1kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_32, size_2kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_64, size_64b, l0_active",
+          "hits": 678,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_64, size_128b, l0_active",
+          "hits": 456,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_64, size_256b, l0_active",
+          "hits": 234,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_64, size_512b, l0_active",
+          "hits": 123,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_64, size_1kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_64, size_2kb, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "config_read_type0, size_64b, l0_active",
+          "hits": 89,
+          "covered": true
+        },
+        {
+          "combination": "config_read_type0, size_128b, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "config_write_type0, size_64b, l0_active",
+          "hits": 76,
+          "covered": true
+        },
+        {
+          "combination": "config_write_type0, size_128b, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "io_read, size_64b, l0_active",
+          "hits": 145,
+          "covered": true
+        },
+        {
+          "combination": "io_read, size_128b, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "io_write, size_64b, l0_active",
+          "hits": 132,
+          "covered": true
+        },
+        {
+          "combination": "io_write, size_128b, l0_active",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_32, size_64b, l0s_entry",
+          "hits": 23,
+          "covered": true
+        },
+        {
+          "combination": "mem_read_32, size_128b, l0s_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_32, size_64b, l0s_entry",
+          "hits": 34,
+          "covered": true
+        },
+        {
+          "combination": "mem_write_32, size_128b, l0s_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_64, size_64b, l0s_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_64, size_64b, l0s_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_32, size_64b, l1_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_32, size_128b, l1_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_32, size_64b, l1_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_32, size_128b, l1_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_read_64, size_64b, l1_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "mem_write_64, size_64b, l1_entry",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "completion_data, size_64b, l0_active",
+          "hits": 1234,
+          "covered": true
+        },
+        {
+          "combination": "completion_data, size_128b, l0_active",
+          "hits": 890,
+          "covered": true
+        },
+        {
+          "combination": "completion_data, size_256b, l0_active",
+          "hits": 456,
+          "covered": true
+        },
+        {
+          "combination": "completion_data, size_512b, l0_active",
+          "hits": 0,
+          "covered": false
+        }
+      ],
+      "uncovered": [
+        "<mem_read_32, size_1kb, l0_active>",
+        "<mem_read_32, size_2kb, l0_active>",
+        "<mem_read_64, size_1kb, l0_active>",
+        "<mem_read_64, size_2kb, l0_active>",
+        "<mem_write_32, size_1kb, l0_active>",
+        "<mem_write_32, size_2kb, l0_active>",
+        "<mem_write_64, size_1kb, l0_active>",
+        "<mem_write_64, size_2kb, l0_active>",
+        "<config_read_type0, size_128b, l0_active>",
+        "<config_write_type0, size_128b, l0_active>",
+        "<io_read, size_128b, l0_active>",
+        "<io_write, size_128b, l0_active>",
+        "<mem_read_32, size_128b, l0s_entry>",
+        "<mem_write_32, size_128b, l0s_entry>",
+        "<mem_read_64, size_64b, l0s_entry>",
+        "<mem_write_64, size_64b, l0s_entry>",
+        "<mem_read_32, size_64b, l1_entry>",
+        "<mem_read_32, size_128b, l1_entry>",
+        "<mem_write_32, size_64b, l1_entry>",
+        "<mem_write_32, size_128b, l1_entry>",
+        "<mem_read_64, size_64b, l1_entry>",
+        "<mem_write_64, size_64b, l1_entry>",
+        "<completion_data, size_512b, l0_active>"
+      ]
+    },
+    {
+      "name": "cross_error_state_recovery",
+      "coverage": 20.0,
+      "bins": [
+        {
+          "combination": "correctable_internal, l0_active, successful_replay",
+          "hits": 123,
+          "covered": true
+        },
+        {
+          "combination": "correctable_replay_num, l0_active, successful_replay",
+          "hits": 234,
+          "covered": true
+        },
+        {
+          "combination": "correctable_replay_timer, l0_active, successful_replay",
+          "hits": 189,
+          "covered": true
+        },
+        {
+          "combination": "correctable_internal, l0_active, link_retrain",
+          "hits": 45,
+          "covered": true
+        },
+        {
+          "combination": "correctable_replay_num, l0s_entry, successful_replay",
+          "hits": 12,
+          "covered": true
+        },
+        {
+          "combination": "correctable_replay_timer, l0s_exit, successful_replay",
+          "hits": 8,
+          "covered": true
+        },
+        {
+          "combination": "correctable_bad_tlp, l0_active, successful_replay",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_bad_dllp, l0_active, successful_replay",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_data_link, recovery, link_retrain",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_poisoned_tlp, l0_active, hot_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_flow_control, l0_active, link_retrain",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_completion_timeout, l0_active, hot_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_completer_abort, l0_active, function_level_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_malformed_tlp, l0_active, link_retrain",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "fatal_error, recovery, fatal_error_recovery",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_internal, l1_entry, successful_replay",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_internal, l2_entry, successful_replay",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_data_link, l0_active, downstream_port_containment",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_poisoned_tlp, recovery, hot_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "fatal_error, disabled, fatal_error_recovery",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_bad_tlp, detect, successful_replay",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_bad_dllp, polling, successful_replay",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_unexpected_completion, l0_active, hot_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_replay_num, recovery, link_retrain",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "correctable_replay_timer, recovery, link_retrain",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_flow_control, recovery, fatal_error_recovery",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_completion_timeout, recovery, hot_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_completer_abort, recovery, function_level_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "uncorrectable_malformed_tlp, recovery, hot_reset",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "fatal_error, l0_active, fatal_error_recovery",
+          "hits": 0,
+          "covered": false
+        }
+      ],
+      "uncovered": [
+        "<correctable_bad_tlp, l0_active, successful_replay>",
+        "<correctable_bad_dllp, l0_active, successful_replay>",
+        "<uncorrectable_data_link, recovery, link_retrain>",
+        "<uncorrectable_poisoned_tlp, l0_active, hot_reset>",
+        "<uncorrectable_flow_control, l0_active, link_retrain>",
+        "<uncorrectable_completion_timeout, l0_active, hot_reset>",
+        "<uncorrectable_completer_abort, l0_active, function_level_reset>",
+        "<uncorrectable_malformed_tlp, l0_active, link_retrain>",
+        "<fatal_error, recovery, fatal_error_recovery>",
+        "<correctable_internal, l1_entry, successful_replay>",
+        "<correctable_internal, l2_entry, successful_replay>",
+        "<uncorrectable_data_link, l0_active, downstream_port_containment>",
+        "<uncorrectable_poisoned_tlp, recovery, hot_reset>",
+        "<fatal_error, disabled, fatal_error_recovery>",
+        "<correctable_bad_tlp, detect, successful_replay>",
+        "<correctable_bad_dllp, polling, successful_replay>",
+        "<uncorrectable_unexpected_completion, l0_active, hot_reset>",
+        "<correctable_replay_num, recovery, link_retrain>",
+        "<correctable_replay_timer, recovery, link_retrain>",
+        "<uncorrectable_flow_control, recovery, fatal_error_recovery>",
+        "<uncorrectable_completion_timeout, recovery, hot_reset>",
+        "<uncorrectable_completer_abort, recovery, function_level_reset>",
+        "<uncorrectable_malformed_tlp, recovery, hot_reset>",
+        "<fatal_error, l0_active, fatal_error_recovery>"
+      ]
+    },
+    {
+      "name": "cross_power_speed_interrupt",
+      "coverage": 16.67,
+      "bins": [
+        {
+          "combination": "d0_active, gen1_to_gen2, msi_single",
+          "hits": 23,
+          "covered": true
+        },
+        {
+          "combination": "d0_active, gen2_to_gen3, msi_single",
+          "hits": 12,
+          "covered": true
+        },
+        {
+          "combination": "d0_active, gen3_to_gen4, msix_single",
+          "hits": 8,
+          "covered": true
+        },
+        {
+          "combination": "d0_active, gen1_to_gen2, legacy_inta",
+          "hits": 45,
+          "covered": true
+        },
+        {
+          "combination": "d0_uninitialized, gen1_to_gen2, legacy_inta",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d3_hot, gen4_to_gen3, msi_single",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d3_hot, gen3_to_gen2, legacy_inta",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen4_to_gen3, msix_multiple",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen3_to_gen2, msi_multiple",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen2_to_gen1, legacy_intb",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d1_light_sleep, gen1_to_gen2, msi_single",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d2_deeper_sleep, gen1_to_gen2, legacy_inta",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d3_cold, gen1_to_gen2, legacy_inta",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen1_to_gen2, msix_multiple",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen2_to_gen3, msi_multiple",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen3_to_gen4, msi_multiple",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d3_hot, gen4_to_gen3, legacy_intc",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d3_hot, gen3_to_gen2, legacy_intd",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_uninitialized, gen1_to_gen2, msi_single",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d1_light_sleep, gen2_to_gen3, msix_single",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d2_deeper_sleep, gen3_to_gen4, msi_single",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d3_cold, gen1_to_gen2, msi_single",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen1_to_gen2, legacy_intc",
+          "hits": 0,
+          "covered": false
+        },
+        {
+          "combination": "d0_active, gen1_to_gen2, legacy_intd",
+          "hits": 0,
+          "covered": false
+        }
+      ],
+      "uncovered": [
+        "<d0_uninitialized, gen1_to_gen2, legacy_inta>",
+        "<d3_hot, gen4_to_gen3, msi_single>",
+        "<d3_hot, gen3_to_gen2, legacy_inta>",
+        "<d0_active, gen4_to_gen3, msix_multiple>",
+        "<d0_active, gen3_to_gen2, msi_multiple>",
+        "<d0_active, gen2_to_gen1, legacy_intb>",
+        "<d1_light_sleep, gen1_to_gen2, msi_single>",
+        "<d2_deeper_sleep, gen1_to_gen2, legacy_inta>",
+        "<d3_cold, gen1_to_gen2, legacy_inta>",
+        "<d0_active, gen1_to_gen2, msix_multiple>",
+        "<d0_active, gen2_to_gen3, msi_multiple>",
+        "<d0_active, gen3_to_gen4, msi_multiple>",
+        "<d3_hot, gen4_to_gen3, legacy_intc>",
+        "<d3_hot, gen3_to_gen2, legacy_intd>",
+        "<d0_uninitialized, gen1_to_gen2, msi_single>",
+        "<d1_light_sleep, gen2_to_gen3, msix_single>",
+        "<d2_deeper_sleep, gen3_to_gen4, msi_single>",
+        "<d3_cold, gen1_to_gen2, msi_single>",
+        "<d0_active, gen1_to_gen2, legacy_intc>",
+        "<d0_active, gen1_to_gen2, legacy_intd>"
+      ]
+    }
+  ]
+}
